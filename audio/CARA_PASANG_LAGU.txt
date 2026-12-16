@@ -1,0 +1,8 @@
+Simpan file MP3 lagu "Maher Zain - Baraka Allahu Lakuma" ke dalam folder ini dengan nama persis:
+
+baraka-allahu-lakuma.mp3
+
+Sehingga path lengkapnya menjadi:
+audio/baraka-allahu-lakuma.mp3
+
+Setelah file MP3 ditaruh di sini, lagu akan otomatis diputar saat pengunjung mengklik atau menyentuh halaman undangan, serta bisa dikontrol melalui tombol musik di pojok kanan bawah.

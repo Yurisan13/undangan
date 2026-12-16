@@ -76,6 +76,85 @@
       flex-shrink: 0;
     }
 
+    /* ===== COVER PEMBUKA UNDANGAN ===== */
+    #opening-cover {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 32px 24px;
+      background:
+        linear-gradient(180deg, rgba(250, 247, 242, 0.35) 0%, rgba(250, 247, 242, 0.55) 100%),
+        var(--bg-elegan) center / cover no-repeat;
+      background-color: var(--cream);
+      transition: opacity 0.7s ease, visibility 0.7s ease;
+    }
+
+    #opening-cover.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .cover-box {
+      max-width: 460px;
+      width: 100%;
+      padding: 48px 28px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(184, 147, 82, 0.45);
+      box-shadow: 0 20px 50px rgba(20, 43, 38, 0.12);
+    }
+
+    .cover-label {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .cover-names {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.4rem, 7vw, 3.6rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+
+    .cover-date {
+      font-family: 'Cinzel', serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      color: var(--rose-gold);
+      margin-top: 14px;
+    }
+
+    .btn-open-invite {
+      margin-top: 28px;
+      padding: 14px 34px;
+      background: var(--navy);
+      color: var(--rose-light);
+      border: 1px solid var(--rose-gold);
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .btn-open-invite:hover {
+      background: var(--navy-light);
+      transform: translateY(-2px);
+    }
+
     /* ===== HERO SECTION ===== */
     #hero {
       min-height: 100vh;
@@ -862,6 +941,66 @@
       transform: translateX(-50%) translateY(0);
     }
 
+    /* ===== FLOATING MUSIC PLAYER ===== */
+    .music-player-btn {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 998;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--navy);
+      color: var(--rose-light);
+      border: 1px solid var(--rose-gold);
+      box-shadow: 0 8px 24px rgba(16, 36, 31, 0.35);
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .music-player-btn:hover {
+      transform: translateY(-2px);
+      background: var(--navy-light);
+    }
+
+    .music-icon {
+      width: 18px;
+      height: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .music-player-btn.playing .music-icon {
+      animation: spinSlow 4s linear infinite;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @media (max-width: 480px) {
+      .music-player-btn {
+        bottom: 16px;
+        right: 16px;
+        padding: 9px 14px;
+        font-size: 0.65rem;
+      }
+      .music-title {
+        max-width: 150px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+    }
+
     /* ===== ANIMATIONS ===== */
     @keyframes fadeInDown {
       from {
@@ -942,7 +1081,21 @@
 <body>
 
   <!-- ============================================================
-     HERO SECTION — Pembuka Undangan
+       COVER PEMBUKA — Memicu Pemutaran Lagu Otomatis
+       ============================================================ -->
+  <div id="opening-cover" role="dialog" aria-label="Pembuka Undangan">
+    <div class="cover-box">
+      <p class="hero-bismillah" style="opacity: 1; animation: none;">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</p>
+      <p class="cover-label">Undangan Pernikahan</p>
+      <h2 class="cover-names">Dedi &amp; Dita</h2>
+      <div class="ornament" style="margin: 18px auto;"><div class="ornament-diamond"></div></div>
+      <p class="cover-date">22 · 11 · 2026 &nbsp;|&nbsp; 26 · 12 · 2026</p>
+      <button type="button" class="btn-open-invite" onclick="openInvitation()">Buka Undangan</button>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       HERO SECTION — Pembuka Undangan
      ============================================================ -->
   <section id="hero">
     <div class="corner-tl"></div>
@@ -1259,6 +1412,22 @@
   <!-- Toast Notifikasi -->
   <div class="toast" id="toast" role="alert" aria-live="polite"></div>
 
+  <!-- Lagu Latar Islami: Maher Zain - Baraka Allahu Lakuma -->
+  <audio id="bg-music" autoplay loop preload="auto">
+    <source src="audio/Inshad_Way_._Com_Maher_Zain_-_Baraka_Allahu_Lakuma_(mp3.pm).mp3" type="audio/mpeg">
+  </audio>
+  <button id="music-toggle" class="music-player-btn" onclick="toggleMusic()"
+    aria-label="Putar atau jeda lagu latar" title="Maher Zain - Baraka Allahu Lakuma">
+    <span class="music-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M9 18V5l12-2v13" />
+        <circle cx="6" cy="18" r="3" />
+        <circle cx="18" cy="16" r="3" />
+      </svg>
+    </span>
+    <span class="music-title" id="music-label">Putar Lagu · Maher Zain</span>
+  </button>
+
 
   <!-- ============================================================
      JAVASCRIPT — Navigasi, Interaksi, Reveal Animasi
@@ -1337,6 +1506,74 @@
     }, { threshold: 0.12 });
 
     document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    /* ---- Pemutar Lagu Latar: Maher Zain - Baraka Allahu Lakuma ---- */
+    const bgMusic = document.getElementById('bg-music');
+    const musicBtn = document.getElementById('music-toggle');
+    const musicLabel = document.getElementById('music-label');
+    let musicStarted = false;
+
+    function updateMusicUI(isPlaying) {
+      if (isPlaying) {
+        musicBtn.classList.add('playing');
+        musicLabel.textContent = 'Baraka Allahu Lakuma';
+      } else {
+        musicBtn.classList.remove('playing');
+        musicLabel.textContent = 'Putar Lagu · Maher Zain';
+      }
+    }
+
+    function playBgMusic(showErrorToast) {
+      if (!bgMusic) return;
+      bgMusic.play().then(() => {
+        musicStarted = true;
+        updateMusicUI(true);
+      }).catch(() => {
+        updateMusicUI(false);
+        if (showErrorToast) {
+          showToast('File lagu audio/baraka-allahu-lakuma.mp3 belum tersedia');
+        }
+      });
+    }
+
+    function toggleMusic() {
+      if (!bgMusic) return;
+      if (bgMusic.paused) {
+        playBgMusic(true);
+      } else {
+        bgMusic.pause();
+        updateMusicUI(false);
+      }
+    }
+
+    /* ---- Buka Undangan & Putar Lagu Otomatis ---- */
+    const openingCover = document.getElementById('opening-cover');
+    function openInvitation() {
+      if (openingCover) {
+        openingCover.classList.add('hidden');
+      }
+      playBgMusic(true);
+    }
+
+    /* Coba putar otomatis saat halaman dibuka, dan fallback ke interaksi pertama jika diblokir browser */
+    function handleFirstInteraction() {
+      if (!musicStarted && bgMusic && bgMusic.paused) {
+        playBgMusic(false);
+      }
+      document.removeEventListener('pointerdown', handleFirstInteraction);
+      document.removeEventListener('click', handleFirstInteraction);
+      document.removeEventListener('touchstart', handleFirstInteraction);
+      document.removeEventListener('keydown', handleFirstInteraction);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      playBgMusic(false);
+    });
+
+    document.addEventListener('pointerdown', handleFirstInteraction, { once: true });
+    document.addEventListener('click', handleFirstInteraction, { once: true });
+    document.addEventListener('touchstart', handleFirstInteraction, { once: true });
+    document.addEventListener('keydown', handleFirstInteraction, { once: true });
   </script>
 
   <!-- CURSOR EFFECT -->
